@@ -70,7 +70,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 .labels { padding-top: 20px; font-family: var(--mono); font-size: 13px; line-height: 1.45; color: var(--ink); }
 .hours-wrap { position: relative; margin-top: clamp(24px, 4vw, 48px); }
 .hours { --k: clamp(40px, 9vw, 136px); }
-.hours li { display: grid; padding-right: 0; }
+.hours li { display: grid; align-content: start; padding-right: 0; }
 .pic {
   position: relative;
   display: flex; justify-content: center;
