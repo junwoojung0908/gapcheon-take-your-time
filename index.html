@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -29,102 +30,51 @@
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <ul class="grid5 labels">
-      <li>Gapcheon<br><span lang="ko">대전 갑천</span></li>
-      <li>A riverside<br>festival</li>
-      <li>of Rest<br>&amp; Play</li>
-      <li>Spring &amp; Autumn<br>weekends</li>
-      <li>Until sunset<br>2–4 hours</li>
-    </ul>
-
-    <div class="hours-wrap">
-      <ol class="grid5 hours" aria-label="One day in five hours">
-      <li style="--s:0.309">
-        <div class="pic"><img src="assets/hour-06.webp" width="224" height="360" alt="Dawn over the river by Mannyeon Bridge, the sun just above the trees"></div>
-        <p class="hr">06</p>
-        <p class="who"><span class="code">S</span>The Bike Station</p>
-      </li>
-      <li style="--s:0.809">
-        <div class="pic"><img src="assets/hour-09.webp" width="224" height="360" alt="Morning sky over the far bank, pale blue above the trees"></div>
-        <p class="hr">09</p>
-        <p class="who"><span class="code">01</span>Reading Field</p>
-      </li>
-      <li style="--s:1">
-        <div class="pic"><img src="assets/hour-12.webp" width="224" height="360" alt="Noon sky, clear blue above the river"></div>
-        <p class="hr">12</p>
-        <p class="who"><span class="code">02</span>Observation Point</p>
-      </li>
-      <li style="--s:0.809">
-        <div class="pic"><img src="assets/hour-16.webp" width="224" height="360" alt="Late afternoon, the sky turning warm above the trees"></div>
-        <p class="hr">16</p>
-        <p class="who"><span class="code">03</span>Listening Garden</p>
-      </li>
-      <li style="--s:0.309">
-        <div class="pic"><img src="assets/hour-19.webp" width="224" height="360" alt="Sunset, orange sky over the dark river"></div>
-        <p class="hr">19</p>
-        <p class="who"><span class="code">F</span>Sunset Lounge</p>
-      </li>
-      </ol>
-      <div class="now" id="now" style="display:none" aria-hidden="true"><span id="now-label"></span></div>
+    <div class="hero-day" role="img" aria-label="The Gapcheon riverside in five strips, dawn to sunset, each slowly moving on toward the next hour">
+      <div class="strip"><img src="assets/strip-06.webp" width="448" height="1760" fetchpriority="high" alt=""><img class="later" src="assets/strip-06-later.webp" width="448" height="1760" alt=""></div>
+      <div class="strip"><img src="assets/strip-09.webp" width="448" height="1760" alt=""><img class="later" src="assets/strip-09-later.webp" width="448" height="1760" alt=""></div>
+      <div class="strip"><img src="assets/strip-12.webp" width="448" height="1760" alt=""><img class="later" src="assets/strip-12-later.webp" width="448" height="1760" alt=""></div>
+      <div class="strip"><img src="assets/strip-16.webp" width="448" height="1760" alt=""><img class="later" src="assets/strip-16-later.webp" width="448" height="1760" alt=""></div>
+      <div class="strip"><img src="assets/strip-19.webp" width="448" height="1760" alt=""><img class="later" src="assets/strip-19-later.webp" width="448" height="1760" alt=""></div>
     </div>
-
-    <div class="wordmark">
+    <div class="hero-top">
+      <ul class="grid5 labels">
+        <li>Gapcheon<br><span lang="ko">대전 갑천</span></li>
+        <li>A riverside<br>festival</li>
+        <li>of Rest<br>&amp; Play</li>
+        <li>Spring &amp; Autumn<br>weekends</li>
+        <li>Until sunset<br>2–4 hours</li>
+      </ul>
       <h1 id="hero-title">Take your time</h1>
     </div>
+    <ol class="grid5 hero-hours" aria-label="Hours of the day">
+        <li class="on"><p class="hr">06</p><p class="who"><span class="code">S</span>The Bike Station</p></li>
+        <li><p class="hr">09</p><p class="who"><span class="code">01</span>Reading Field</p></li>
+        <li><p class="hr">12</p><p class="who"><span class="code">02</span>Observation Point</p></li>
+        <li><p class="hr">16</p><p class="who"><span class="code">03</span>Listening Garden</p></li>
+        <li><p class="hr">19</p><p class="who"><span class="code">F</span>Sunset Lounge</p></li>
+    </ol>
   </section>
 
-  <section id="about" class="block wrap">
-    <h2>About</h2>
-    <div class="body">
+  <section id="about" class="block at-06">
+    <div class="head" data-rise><h2>About</h2><p lang="ko">소개</p></div>
+    <div class="body" data-rise>
       <p class="big">One day on Gapcheon, from the morning light at Mannyeon Bridge to sunset at Expo Bridge.</p>
       <p>Ride, read, look, listen and rest at five spots along 3 km of flat riverside path. Come for two hours or stay until the light goes.</p>
       <p class="kr" lang="ko">만년교의 아침부터 엑스포다리의 해질녘까지, 갑천에서 보내는 하루예요. 3km 강변길의 다섯 스팟에서 자전거를 타고, 읽고, 보고, 듣고, 쉬어요.</p>
     </div>
   </section>
 
-  <section id="route" class="block wrap">
-    <h2>Route</h2>
-    <div class="body">
-      <p>Five spots follow the river downstream, the way the sun crosses the sky. Each spot takes its colour from one hour of that sky.</p>
-      <p class="kr" lang="ko">다섯 스팟은 해가 하늘을 건너듯 강을 따라 내려가요. 스팟마다 그 시간 하늘의 색을 하나씩 가져왔어요.</p>
-
-      <figure class="arc">
-        <svg viewBox="0 0 1000 360" role="img" aria-labelledby="arc-title">
-          <title id="arc-title">The sun's arc, with the five spots from The Bike Station to Sunset Lounge</title>
-          <line x1="0" y1="320" x2="1000" y2="320" class="horizon"/>
-          <path d="M40.0 320.0 L60.0 302.3 L80.0 284.6 L100.0 267.1 L120.0 249.9 L140.0 232.9 L160.0 216.4 L180.0 200.4 L200.0 184.9 L220.0 170.1 L240.0 155.9 L260.0 142.5 L280.0 130.0 L300.0 118.3 L320.0 107.6 L340.0 97.9 L360.0 89.1 L380.0 81.5 L400.0 75.0 L420.0 69.6 L440.0 65.4 L460.0 62.4 L480.0 60.6 L500.0 60.0 L520.0 60.6 L540.0 62.4 L560.0 65.4 L580.0 69.6 L600.0 75.0 L620.0 81.5 L640.0 89.1 L660.0 97.9 L680.0 107.6 L700.0 118.3 L720.0 130.0 L740.0 142.5 L760.0 155.9 L780.0 170.1 L800.0 184.9 L820.0 200.4 L840.0 216.4 L860.0 232.9 L880.0 249.9 L900.0 267.1 L920.0 284.6 L940.0 302.3 L960.0 320.0" class="path"/>
-          <g class="stop"><circle cx="100" cy="267.1" r="24" fill="#EFC6A4"/><text x="100" y="267.1">S</text></g>
-          <g class="stop"><circle cx="300" cy="118.3" r="24" fill="#D3E3EC"/><text x="300" y="118.3">01</text></g>
-          <g class="stop"><circle cx="500" cy="60" r="24" fill="#CBE0EE"/><text x="500" y="60">02</text></g>
-          <g class="stop"><circle cx="700" cy="118.3" r="24" fill="#F0DDBA"/><text x="700" y="118.3">03</text></g>
-          <g class="stop"><circle cx="900" cy="267.1" r="24" fill="#F29A62"/><text x="900" y="267.1">F</text></g>
-          <g id="sun" class="sun" style="display:none"><circle r="9"/></g>
-          <text x="0" y="348" class="end">Mannyeon Br.</text>
-          <text x="1000" y="348" class="end" text-anchor="end">Expo Bridge</text>
-        </svg>
-        <figcaption id="sun-caption" hidden></figcaption>
-      </figure>
-
-      <ol class="spots">
-        <li><span class="code">S</span><span class="name">The Bike Station</span><span class="kr" lang="ko">바이크 스테이션</span></li>
-        <li><span class="code">01</span><span class="name">Reading Field</span><span class="kr" lang="ko">리딩 필드</span></li>
-        <li><span class="code">02</span><span class="name">Observation Point</span><span class="kr" lang="ko">전망 포인트</span></li>
-        <li><span class="code">03</span><span class="name">Listening Garden</span><span class="kr" lang="ko">리스닝 가든</span></li>
-        <li><span class="code">F</span><span class="name">Sunset Lounge</span><span class="kr" lang="ko">선셋 라운지</span></li>
-      </ol>
+  <section id="route" class="block at-09">
+    <div class="head" data-rise><h2>Route</h2><p lang="ko">코스</p></div>
+    <div class="body" data-rise>
+      <p>Five spots follow the river downstream, the way the sun crosses the sky. From Mannyeon Bridge to Expo Bridge, about 3 km of flat riverside path.</p>
+      <p class="kr" lang="ko">다섯 스팟은 해가 하늘을 건너듯 강을 따라 내려가요. 만년교에서 엑스포다리까지, 약 3km의 평탄한 강변길이에요.</p>
     </div>
-  </section>
-
-  <section id="map" class="block wrap">
-    <h2>Map</h2>
-    <div class="body">
-      <p>From Mannyeon Bridge to Expo Bridge, about 3 km of flat riverside path</p>
-      <p class="kr" lang="ko">만년교에서 엑스포다리까지, 약 3km의 평탄한 강변길</p>
-    </div>
-    <figure class="map">
+    <figure class="map" data-rise>
       <img src="assets/map.webp" width="2376" height="1280" loading="lazy" alt="Map of the festival along Gapcheon: the bike path runs on the near bank from Mannyeon Bridge past Gapcheon Bridge and Daedeok Bridge to Expo Bridge, with the five spots, information, Tashu docks and toilets marked. Hanbit Tower is on the far bank and Hanbat Arboretum is at the end.">
     </figure>
-    <ul class="legend">
+    <ul class="legend" data-rise>
       <li><span class="key spot"></span>Activity spot <span class="kr" lang="ko">스팟</span></li>
       <li><span class="key path"></span>Bike path <span class="kr" lang="ko">자전거길</span></li>
       <li><span class="key box">i</span>Information <span class="kr" lang="ko">안내</span></li>
@@ -133,50 +83,70 @@
     </ul>
   </section>
 
-  <section id="program" class="block wrap">
-    <h2>Program</h2>
-    <div class="body">
-      <p>One thing to do at each spot <span class="kr" lang="ko">스팟마다 할 일 하나</span></p>
-      <ul class="program">
-        <li style="--spot:#EFC6A4">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="4"/><circle cx="18.5" cy="16.5" r="4"/><path d="M5.5 16.5 L9 9.5 H15 L18.5 16.5 M9 9.5 L12 16.5 L15 9.5 M7.5 6.5 H10.5 M15 9.5 L14 6.5 H16.5"/></svg></span>
-          <div><h3>Cycle <span class="kr" lang="ko">자전거</span></h3><p>Ride along the river <span class="kr" lang="ko">강을 따라 자전거를 타요</span></p><p class="where">S · The Bike Station</p></div>
-        </li>
-        <li style="--spot:#D3E3EC">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5 C10 5 7 4.5 3.5 5 V18.5 C7 18 10 18.5 12 20 C14 18.5 17 18 20.5 18.5 V5 C17 4.5 14 5 12 6.5 Z M12 6.5 V20"/></svg></span>
-          <div><h3>Read <span class="kr" lang="ko">읽기</span></h3><p>Find a quiet place and read <span class="kr" lang="ko">조용한 자리를 찾아 책을 읽어요</span></p><p class="where">01 · Reading Field</p></div>
-        </li>
-        <li style="--spot:#CBE0EE">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="16" r="3.5"/><circle cx="17.5" cy="16" r="3.5"/><path d="M3 16 V9.5 L5 5 H8 L10 9.5 V16 M21 16 V9.5 L19 5 H16 L14 9.5 V16 M10 11 H14"/></svg></span>
-          <div><h3>View <span class="kr" lang="ko">보기</span></h3><p>Look out over the water toward the bridges <span class="kr" lang="ko">물 건너 다리들을 바라봐요</span></p><p class="where">02 · Observation Point</p></div>
-        </li>
-        <li style="--spot:#F0DDBA">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 V12 A8 8 0 0 1 20 12 V17"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.5"/></svg></span>
-          <div><h3>Listen <span class="kr" lang="ko">듣기</span></h3><p>Listen to the river and the live sound in the garden <span class="kr" lang="ko">정원에서 강물 소리와 라이브 사운드를 들어요</span></p><p class="where">03 · Listening Garden</p></div>
-        </li>
-        <li style="--spot:#F29A62">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15 A6 6 0 0 1 18 15 M2.5 15 H21.5 M6 18.5 H18 M12 4.5 V6.5 M4.6 7.6 L6 9 M19.4 7.6 L18 9"/></svg></span>
-          <div><h3>Rest <span class="kr" lang="ko">쉬기</span></h3><p>Sit and watch the sun set over Expo Bridge <span class="kr" lang="ko">엑스포다리 너머로 지는 해를 봐요</span></p><p class="where">F · Sunset Lounge</p></div>
-        </li>
-      </ul>
+  <section id="program" class="block at-12">
+    <div class="head" data-rise><h2>Program</h2><p lang="ko">프로그램</p></div>
+    <div class="body" data-rise>
+      <p>One thing to do at each spot, each in the light of its hour <span class="kr" lang="ko">스팟마다 할 일 하나, 그 시간의 빛 아래에서</span></p>
     </div>
+    <ol class="bands" data-rise-group>
+      <li style="--sky:#5C6C90; --hz:#EFC6A4">
+        <div class="up"><p class="hr">06</p><h3>Cycle</h3></div>
+        <div class="low">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="4"/><circle cx="18.5" cy="16.5" r="4"/><path d="M5.5 16.5 L9 9.5 H15 L18.5 16.5 M9 9.5 L12 16.5 L15 9.5 M7.5 6.5 H10.5 M15 9.5 L14 6.5 H16.5"/></svg>
+          <p>Ride along the river<span lang="ko">강을 따라 자전거를 타요</span></p>
+          <p class="where">S · The Bike Station</p>
+        </div>
+      </li>
+      <li style="--sky:#5C8CCB; --hz:#D3E3EC">
+        <div class="up"><p class="hr">09</p><h3>Read</h3></div>
+        <div class="low">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5 C10 5 7 4.5 3.5 5 V18.5 C7 18 10 18.5 12 20 C14 18.5 17 18 20.5 18.5 V5 C17 4.5 14 5 12 6.5 Z M12 6.5 V20"/></svg>
+          <p>Find a quiet place and read<span lang="ko">조용한 자리를 찾아 책을 읽어요</span></p>
+          <p class="where">01 · Reading Field</p>
+        </div>
+      </li>
+      <li style="--sky:#3F78C4; --hz:#CBE0EE">
+        <div class="up"><p class="hr">12</p><h3>View</h3></div>
+        <div class="low">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="16" r="3.5"/><circle cx="17.5" cy="16" r="3.5"/><path d="M3 16 V9.5 L5 5 H8 L10 9.5 V16 M21 16 V9.5 L19 5 H16 L14 9.5 V16 M10 11 H14"/></svg>
+          <p>Look out over the water toward the bridges<span lang="ko">물 건너 다리들을 바라봐요</span></p>
+          <p class="where">02 · Observation Point</p>
+        </div>
+      </li>
+      <li style="--sky:#6A93C2; --hz:#F0DDBA">
+        <div class="up"><p class="hr">16</p><h3>Listen</h3></div>
+        <div class="low">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 V12 A8 8 0 0 1 20 12 V17"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.5"/></svg>
+          <p>Listen to the river and the live sound in the garden<span lang="ko">정원에서 강물 소리와 라이브 사운드를 들어요</span></p>
+          <p class="where">03 · Listening Garden</p>
+        </div>
+      </li>
+      <li style="--sky:#2F3762; --hz:#F29A62">
+        <div class="up"><p class="hr">19</p><h3>Rest</h3></div>
+        <div class="low">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15 A6 6 0 0 1 18 15 M2.5 15 H21.5 M6 18.5 H18 M12 4.5 V6.5 M4.6 7.6 L6 9 M19.4 7.6 L18 9"/></svg>
+          <p>Sit and watch the sun set over Expo Bridge<span lang="ko">엑스포다리 너머로 지는 해를 봐요</span></p>
+          <p class="where">F · Sunset Lounge</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <section id="pass" class="block wrap">
-    <h2>Day pass</h2>
-    <div class="body">
+  <section id="pass" class="block at-16">
+    <div class="head" data-rise><h2>Day pass</h2><p lang="ko">데이 패스</p></div>
+    <div class="body" data-rise>
       <p>Your day pass is also the stamp card. Collect a stamp at each of the five spots, sunrise to sunset.</p>
       <p class="kr" lang="ko">데이 패스가 곧 스탬프 카드예요. 다섯 스팟에서 도장을 모아요.</p>
-      <div class="tickets">
-        <img src="assets/ticket-front.webp" width="1712" height="1080" loading="lazy" alt="Day pass front: Take your time over five bands of sky, Gapcheon, Daejeon, 06:00 to sunset">
-        <img src="assets/ticket-back.webp" width="1712" height="1080" loading="lazy" alt="Day pass back: five stamp circles along the sun's arc, from The Bike Station to Sunset Lounge">
-      </div>
+    </div>
+    <div class="tickets" data-rise>
+      <img src="assets/ticket-front.webp" width="1712" height="1080" loading="lazy" alt="Day pass front: Take your time over five bands of sky, Gapcheon, Daejeon, 06:00 to sunset">
+      <img src="assets/ticket-back.webp" width="1712" height="1080" loading="lazy" alt="Day pass back: five stamp circles along the sun's arc, from The Bike Station to Sunset Lounge">
     </div>
   </section>
 
-  <section id="visit" class="block wrap">
-    <h2>Visit</h2>
-    <div class="body">
+  <section id="visit" class="block at-19">
+    <div class="head" data-rise><h2>Visit</h2><p lang="ko">방문 안내</p></div>
+    <div class="body" data-rise>
       <ul class="info">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5 H20.5 M8 3 V7 M16 3 V7"/></svg>
@@ -188,7 +158,7 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C7 15 5.5 12 5.5 9.5 A6.5 6.5 0 0 1 18.5 9.5 C18.5 12 17 15 12 21 Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
-          <div><h3>Along Gapcheon riverside, Daejeon</h3><p class="kr" lang="ko">대전 갑천 강변 · 만년교에서 시작해 엑스포다리에서 마무리</p></div>
+          <div><h3>Along Gapcheon riverside, Da&zwnj;ejeon</h3><p class="kr" lang="ko">대전 갑천 강변 · 만년교에서 시작해 엑스포다리에서 마무리</p></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16.5 M12 7.5 V8"/></svg>
@@ -200,12 +170,12 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <p>Take your time · <span class="kr" lang="ko">갑천 강변 축제</span></p>
+  <div class="grid5 foot-row">
+    <p>Take your time · <span lang="ko">갑천 강변 축제</span></p>
     <p>A student project for ID20011, Team A</p>
   </div>
 </footer>
 
-<script src="sun.js" defer></script>
+<script src="motion.js" defer></script>
 </body>
 </html>
