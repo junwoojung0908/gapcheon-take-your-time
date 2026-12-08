@@ -16,12 +16,12 @@
   --ink: #22282A;
   --ink-2: #4C5250;
   --ink-3: #6A6F6E;
-  --hair: rgba(34, 40, 42, 0.14);
+  --hair: rgba(34, 40, 42, 0.1);
   --rule: rgba(34, 40, 42, 0.9);
   --cream: #F7F4EC;
   --sans: "Pretendard Variable", Pretendard, "Inter", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --gill: "Gillius ADF", "Gill Sans", "Gill Sans MT", var(--sans);
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, "Apple SD Gothic Neo", monospace;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, "Pretendard Variable", "Apple SD Gothic Neo", monospace;
   --sunset: #E8875A;
   --pad: 32px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,12 +29,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
@@ -59,7 +60,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--hair);
 }
 .top-row { height: 48px; align-items: center; font-size: 14px; }
-.mark { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.mark { font-weight: 600; text-decoration: none; white-space: nowrap; }
 .top nav { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(4, 1fr); padding-right: 0; }
 .top nav a { text-decoration: none; color: var(--ink-2); transition: color 150ms var(--ease); white-space: nowrap; }
 .top nav a:hover { color: var(--ink); }
@@ -67,7 +68,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 
 /* Hero: the poster's five hours, lifted along the sun's arc */
 .hero { overflow: hidden; border-bottom: 1px solid var(--hair); }
-.labels { padding-top: 20px; font-family: var(--mono); font-size: 13px; line-height: 1.45; color: var(--ink); }
+.labels { padding-top: 20px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink); }
 .hours-wrap { position: relative; margin-top: clamp(24px, 4vw, 48px); }
 .hours { --k: clamp(40px, 9vw, 136px); }
 .hours li { display: grid; align-content: start; padding-right: 0; }
@@ -84,7 +85,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
   transform: translateX(-50%);
 }
 .hr { margin-top: 16px; font-weight: 300; font-size: clamp(28px, 4.6vw, 72px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.who { margin-top: 12px; padding-right: 16px; font-size: 15px; line-height: 1.3; }
+.who { margin-top: 12px; padding-right: 16px; font-size: 14px; line-height: 1.4; }
 .who .code { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 2px; }
 
 .now { position: absolute; top: 0; width: 0; border-left: 1.5px solid var(--sunset); pointer-events: none; }
@@ -95,14 +96,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 }
 .now.flip span { left: auto; right: 8px; }
 
-.marquee { margin-top: clamp(24px, 3vw, 48px); font-size: clamp(88px, 16vw, 300px); height: 0.64em; overflow: hidden; }
-.track { display: flex; width: max-content; animation: drift 60s linear infinite; }
-.track > * {
-  flex: none; padding-right: 0.3em;
-  font: 600 1em/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap;
-}
-@keyframes drift { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+.wordmark { margin-top: clamp(24px, 3vw, 48px); padding: 0 var(--pad); height: 0.64em; overflow: hidden; font-size: min(calc((100vw - 2 * var(--pad)) / 6.2), 320px); }
+.wordmark h1 { font: 500 1em/1 var(--sans); letter-spacing: -0.04em; white-space: nowrap; }
 
 /* Sections */
 .block {
@@ -118,7 +113,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 }
 .body { grid-column: 2 / -1; max-width: 720px; display: grid; gap: 16px; align-content: start; }
 .body > .kr { font-size: 16px; }
-.big { font-size: 24px; line-height: 1.45; letter-spacing: -0.01em; }
+.big { font-size: 24px; line-height: 1.45; }
 
 /* Route: the sun's arc */
 .arc { margin-top: 24px; }
@@ -130,7 +125,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 .arc .end { font: 400 14px var(--sans); fill: var(--ink-3); }
 .arc .sun circle { fill: var(--ink); }
 .arc figcaption[hidden] { display: none; }
-.arc figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.arc figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 .spots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 8px; }
 .spots li { display: grid; gap: 2px; text-align: center; }
@@ -141,10 +136,10 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 /* Map */
 .map { grid-column: 2 / -1; margin-top: 8px; }
 .map img { width: 100%; height: auto; border: 1px solid var(--hair); }
-.legend { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; }
+.legend { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .legend .kr { font-size: 14px; }
-.key { width: 16px; height: 16px; border: 1.5px solid var(--ink); flex: none; display: grid; place-items: center; font-size: 10px; font-weight: 600; line-height: 1; }
+.key { width: 16px; height: 16px; border: 1.5px solid var(--ink); flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 500; line-height: 1; }
 .key.spot { background: #F0DDBA; }
 .key.path { width: 24px; height: 8px; background: #E6CDBF; }
 
@@ -155,9 +150,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 .chip { width: 56px; height: 56px; background: var(--spot); display: grid; place-items: center; }
 .chip svg, .info svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .program h3 { font-family: var(--gill); font-weight: 400; font-size: 24px; line-height: 1.2; }
-.program h3 .kr, .info .kr { font-family: var(--sans); font-size: 15px; margin-left: 8px; }
+.program h3 .kr, .info .kr { font-family: var(--sans); font-size: 14px; margin-left: 8px; }
 .program p { margin-top: 4px; }
-.program p .kr { display: block; font-size: 15px; }
+.program p .kr { display: block; font-size: 14px; }
 .program .where { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 /* Day pass */
@@ -169,8 +164,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 .info li { display: grid; grid-template-columns: 28px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--hair); align-items: start; }
 .info li:first-child { border-top: 0; padding-top: 0; }
 .info svg { margin-top: 2px; }
-.info h3 { font-family: var(--gill); font-weight: 400; font-size: 22px; line-height: 1.25; }
-.info .kr { margin-left: 0; font-size: 15px; }
+.info h3 { font-family: var(--gill); font-weight: 400; font-size: 20px; line-height: 1.25; }
+.info .kr { margin-left: 0; font-size: 14px; }
 
 /* Footer */
 .foot { padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }
@@ -185,7 +180,6 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
   .labels li:first-child { grid-column: 1 / -1; }
   .hours { --k: clamp(32px, 12vw, 96px); }
   .pic img { width: 76%; }
-  .who { font-size: 13px; }
   .block { grid-template-columns: 1fr; gap: 24px; padding-top: 64px; padding-bottom: 64px; }
   .block > *, .body, .map, .legend { grid-column: 1 / -1; }
   .block h2 { font-size: 32px; margin-right: 0; }
@@ -196,7 +190,6 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 }
 @media (max-width: 520px) {
   .top nav { gap: 12px; }
-  .top-row { font-size: 13px; }
   .grid5 > * { padding-right: 8px; }
   .who { display: none; }
   .hr { font-size: 24px; margin-top: 12px; }
