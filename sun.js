@@ -45,3 +45,33 @@
   draw();
   setInterval(draw, 60000);
 })();
+
+// A line across the five hours at the time of day in Daejeon, 06:00 to 19:00.
+(function () {
+  var line = document.getElementById("now");
+  var label = document.getElementById("now-label");
+  var list = document.querySelector(".hours");
+  if (!line || !label || !list) return;
+  var HOURS = [6, 9, 12, 16, 19];
+  var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false });
+
+  function draw() {
+    var hm = parts.format(new Date());
+    var h = +hm.slice(0, 2) + +hm.slice(3, 5) / 60;
+    if (h < HOURS[0] || h > HOURS[HOURS.length - 1]) { line.style.display = "none"; return; }
+    var i = 0;
+    while (i < HOURS.length - 2 && h > HOURS[i + 1]) i++;
+    var f = (i + (h - HOURS[i]) / (HOURS[i + 1] - HOURS[i]) + 0.5) / HOURS.length;
+    var cs = getComputedStyle(list);
+    var pl = parseFloat(cs.paddingLeft), w = list.clientWidth - pl - parseFloat(cs.paddingRight);
+    var pic = list.querySelector(".pic");
+    line.style.left = (pl + w * f).toFixed(1) + "px";
+    line.style.height = pic.offsetHeight + "px";
+    line.classList.toggle("flip", f > 0.75);
+    label.textContent = "Now " + hm;
+    line.style.display = "";
+  }
+  draw();
+  setInterval(draw, 60000);
+  window.addEventListener("resize", draw);
+})();

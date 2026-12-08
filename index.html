@@ -16,12 +16,11 @@
 <body>
 
 <header class="top">
-  <div class="wrap top-row">
+  <div class="grid5 top-row">
     <a class="mark" href="#">Take your time</a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#route">Route</a>
-      <a href="#map">Map</a>
       <a href="#program">Program</a>
       <a href="#visit">Visit</a>
     </nav>
@@ -29,20 +28,54 @@
 </header>
 
 <main>
-  <section class="hero" aria-label="Take your time">
-    <img class="hero-art" src="assets/hero.svg" alt="Five bands of sky over the river, from dawn on the left to sunset on the right">
-    <div class="wrap hero-text">
-      <h1>Take your time</h1>
-    </div>
-  </section>
+  <section class="hero" aria-labelledby="hero-title">
+    <ul class="grid5 labels">
+      <li>Gapcheon<br><span lang="ko">대전 갑천</span></li>
+      <li>A riverside<br>festival</li>
+      <li>of Rest<br>&amp; Play</li>
+      <li>Spring &amp; Autumn<br>weekends</li>
+      <li>Until sunset<br>2–4 hours</li>
+    </ul>
 
-  <section class="intro wrap">
-    <p class="lede">A riverside festival of Rest &amp; Play<br><span class="kr" lang="ko">쉼과 놀이가 있는 강변 축제</span></p>
-    <dl class="facts">
-      <div><dt>Where</dt><dd>Gapcheon, Daejeon <span class="kr" lang="ko">대전 갑천</span></dd></div>
-      <div><dt>When</dt><dd>Spring &amp; Autumn weekends <span class="kr" lang="ko">봄·가을 주말</span></dd></div>
-      <div><dt>Hours</dt><dd>06:00 – sunset <span class="kr" lang="ko">해질녘까지</span></dd></div>
-    </dl>
+    <div class="hours-wrap">
+      <ol class="grid5 hours" aria-label="One day in five hours">
+      <li style="--s:0.309">
+        <div class="pic"><img src="assets/hour-06.webp" width="224" height="360" alt="Dawn over the river by Mannyeon Bridge, the sun just above the trees"></div>
+        <p class="hr">06</p>
+        <p class="who"><span class="code">S</span>The Bike Station</p>
+      </li>
+      <li style="--s:0.809">
+        <div class="pic"><img src="assets/hour-09.webp" width="224" height="360" alt="Morning sky over the far bank, pale blue above the trees"></div>
+        <p class="hr">09</p>
+        <p class="who"><span class="code">01</span>Reading Field</p>
+      </li>
+      <li style="--s:1">
+        <div class="pic"><img src="assets/hour-12.webp" width="224" height="360" alt="Noon sky, clear blue above the river"></div>
+        <p class="hr">12</p>
+        <p class="who"><span class="code">02</span>Observation Point</p>
+      </li>
+      <li style="--s:0.809">
+        <div class="pic"><img src="assets/hour-16.webp" width="224" height="360" alt="Late afternoon, the sky turning warm above the trees"></div>
+        <p class="hr">16</p>
+        <p class="who"><span class="code">03</span>Listening Garden</p>
+      </li>
+      <li style="--s:0.309">
+        <div class="pic"><img src="assets/hour-19.webp" width="224" height="360" alt="Sunset, orange sky over the dark river"></div>
+        <p class="hr">19</p>
+        <p class="who"><span class="code">F</span>Sunset Lounge</p>
+      </li>
+      </ol>
+      <div class="now" id="now" style="display:none" aria-hidden="true"><span id="now-label"></span></div>
+    </div>
+
+    <div class="marquee">
+      <div class="track">
+        <h1 id="hero-title">Take your time</h1>
+        <span aria-hidden="true">Take your time</span>
+        <span aria-hidden="true">Take your time</span>
+        <span aria-hidden="true">Take your time</span>
+      </div>
+    </div>
   </section>
 
   <section id="about" class="block wrap">
