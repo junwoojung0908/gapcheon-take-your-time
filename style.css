@@ -117,6 +117,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .hero-hours .hr { margin-top: 16px; font-size: clamp(32px, 5vw, 88px); }
 .who { margin-top: 12px; font-size: 14px; line-height: 1.4; }
 .who .code { display: block; font-family: var(--mono); font-size: 12px; opacity: 0.8; margin-bottom: 2px; }
+.hero-hours .off .hr, .hero-hours .off .who { opacity: 0.55; }
 
 
 /* Sections: scrolling down is the day going by */
@@ -128,10 +129,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .at-09 { background: linear-gradient(var(--t06), var(--t09)); }
 .at-12 { background: linear-gradient(var(--t09), var(--t12)); }
 .at-16 { background: linear-gradient(var(--t12), var(--t16) 64%, var(--glow)); }
+.at-14 { background: linear-gradient(var(--t09), var(--t12) 28%, var(--t16) 72%, var(--glow)); }
 .at-19 { margin-top: -1px; background: linear-gradient(var(--glow), var(--sun1) 55%, var(--sun2)); }
 
 /* Gillius turns "ae" into a ligature, so keep letters apart */
-.up h3, .info h3 { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0, "hlig" 0, "rlig" 0; }
+.up h3, .info h3, .key-group strong, .key-group h3, .acts li { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0, "hlig" 0, "rlig" 0; }
 
 .head { grid-column: 1 / 3; padding: 0 32px 0 var(--pad); }
 .head h2 { font-weight: 400; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; }
@@ -139,21 +141,36 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .body { grid-column: 3 / -1; max-width: calc(720px + 2 * var(--pad)); padding: 0 var(--pad); display: grid; gap: 16px; align-content: start; }
 .big { font-size: 24px; line-height: 1.45; }
 
-/* Route */
+/* Map: the festival booklet's map. Its two text blocks are set as text, over the map on wide
+   screens (where the booklet has them) and under it on narrow ones */
 .map { grid-column: 1 / -1; padding: 0 var(--pad); }
-.map img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 8px 24px rgba(34, 40, 42, 0.08); }
-.legend { grid-column: 3 / -1; padding: 0 var(--pad); display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; margin-top: -16px; }
-.legend li { display: flex; align-items: center; gap: 8px; }
-.key { width: 16px; height: 16px; border: 1.5px solid var(--ink); flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 500; line-height: 1; }
-.key.spot { background: #F0DDBA; }
-.key.path { width: 24px; height: 8px; background: #E6CDBF; }
+.map-art { position: relative; background: #F6F0E6; border-radius: 4px; overflow: hidden; box-shadow: 0 8px 24px rgba(34, 40, 42, 0.08); }
+.map-art img { width: 100%; height: auto; }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; padding: 8px 24px 28px; }
+.key-group h3 { font-family: var(--gill); font-weight: 400; font-size: 17px; line-height: 1.3; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.key-group h3 span { margin-left: 6px; font-family: var(--sans); font-size: 13px; color: var(--ink-2); }
+.key-group ol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; }
+.key-group strong { display: block; font-family: var(--gill); font-weight: 400; font-size: 19px; line-height: 1.25; }
+.key-group p { margin-top: 4px; font-size: 14px; line-height: 1.45; }
+.key-group p span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+@media (min-width: 1100px) {
+  .keys { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
+  .key-group { position: absolute; }
+  .key-group.fest { left: 2%; top: 3%; width: 46%; }
+  .key-group.near { right: 4%; top: 72%; width: 46%; text-align: right; }
+}
+/* With the text under the map, crop the empty paper above and below the line */
+@media (max-width: 1099px) {
+  .map-art img { aspect-ratio: 842 / 420; object-fit: cover; object-position: 50% 69%; }
+}
 
-/* Program: five bands of the hour each activity belongs to */
-.bands { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); }
-.bands li {
-  min-height: clamp(440px, 40vw, 560px);
+/* Program: two bands, the Picnic Field's afternoon and the music at sunset */
+.bands { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); }
+.bands > li {
+  position: relative; overflow: hidden;
+  min-height: clamp(480px, 42vw, 600px);
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  padding: 24px 20px;
+  padding: 24px var(--pad) 28px;
   background: linear-gradient(var(--sky) 136px, var(--hz) calc(100% - 200px));
 }
 .up { color: var(--cream); }
@@ -165,9 +182,41 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .low p span { display: block; margin-top: 4px; font-size: 14px; }
 .low .where { font-family: var(--mono); font-size: 12px; }
 
-/* Day pass */
-.tickets { grid-column: 1 / -1; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.tickets img { width: 100%; height: auto; border-radius: 3.5% / 5.56%; box-shadow: 0 12px 32px rgba(34, 40, 42, 0.14); }
+/* Music: night falls over the band and the lineup comes out, one act after another.
+   Where there is no hover (phones), the band is already at night and the acts rise in as it scrolls into view */
+.music > * { position: relative; }
+.music::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#171B33, #2B2C4C 45%, #5A3F57); }
+.music .low { color: var(--cream); }
+.music:focus-visible { outline: 2px solid var(--cream); outline-offset: -8px; }
+.acts li {
+  display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: baseline;
+  padding: 10px 0; border-top: 1px solid rgba(246, 243, 234, 0.22);
+  color: var(--cream); font-family: var(--gill); font-size: 21px; line-height: 1.25;
+}
+.acts li:last-child { border-bottom: 1px solid rgba(246, 243, 234, 0.22); }
+.acts li span { font-family: var(--mono); font-size: 12px; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.hint { display: none; }
+.low .hint { margin-top: 16px; font-family: var(--mono); font-size: 12px; opacity: 0.8; }
+.low .hint span { display: inline; margin: 0; font-size: 12px; }
+
+@media (hover: hover) and (min-width: 861px) {
+  .music::before { opacity: 0; transition: opacity 1200ms var(--ease); }
+  .music .low { color: var(--ink); transition: opacity 400ms var(--ease); }
+  .music .acts { position: absolute; left: var(--pad); right: var(--pad); bottom: 28px; }
+  .music .acts li { opacity: 0; transition: opacity 500ms var(--ease), transform 800ms var(--ease); }
+  .hint { display: block; }
+  .music:hover::before, .music:focus-within::before { opacity: 1; }
+  .music:hover .low, .music:focus-within .low { opacity: 0; }
+  .music:hover .acts li, .music:focus-within .acts li { opacity: 1; transition-delay: calc(250ms + var(--i) * 90ms); }
+}
+@media (hover: hover) and (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .music .acts li { transform: translateY(12px); }
+  .music:hover .acts li, .music:focus-within .acts li { transform: none; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference), (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .js .music .acts li { opacity: 0; transform: translateY(12px); transition: opacity 800ms var(--ease), transform 1000ms var(--ease); }
+  .js .music .acts.in li { opacity: 1; transform: none; transition-delay: calc(200ms + var(--i) * 140ms); }
+}
 
 /* Visit, at sunset */
 .info { display: grid; }
@@ -196,10 +245,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
   .block { grid-template-columns: 1fr; row-gap: 32px; padding: 80px 0; }
   .block > * { grid-column: 1 / -1; }
   .head { padding-right: var(--pad); }
-  .legend { margin-top: 0; }
+  .keys { grid-template-columns: 1fr; padding: 8px 20px 24px; }
   .bands { grid-template-columns: 1fr; }
-  .bands li { min-height: 400px; gap: 48px; background: linear-gradient(var(--sky) 120px, var(--hz) calc(100% - 180px)); }
-  .tickets { grid-template-columns: 1fr; gap: 24px; }
+  .bands > li { min-height: 400px; gap: 40px; background: linear-gradient(var(--sky) 120px, var(--hz) calc(100% - 180px)); }
   .foot-row { display: flex; flex-direction: column; gap: 4px; padding-left: var(--pad); }
 }
 @media (max-width: 520px) {
@@ -207,6 +255,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
   .grid5 > * { padding: 0 4px 0 12px; }
   .who { display: none; }
   .hero-hours .hr { font-size: 24px; margin-top: 12px; }
+  .key-group ol { grid-template-columns: 1fr; }
+  .acts li { grid-template-columns: 96px 1fr; font-size: 18px; }
 }
 
 /* Motion: slow, like the light moving over the river */
