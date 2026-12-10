@@ -188,13 +188,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 .music::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#171B33, #2B2C4C 45%, #5A3F57); }
 .music .low { color: var(--cream); }
 .music:focus-visible { outline: 2px solid var(--cream); outline-offset: -8px; }
-.acts li {
-  display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: baseline;
-  padding: 10px 0; border-top: 1px solid rgba(246, 243, 234, 0.22);
-  color: var(--cream); font-family: var(--gill); font-size: 21px; line-height: 1.25;
+/* The lineup by day: the date on the left, that evening's two acts beside it */
+.acts > li {
+  display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: baseline;
+  border-top: 1px solid rgba(246, 243, 234, 0.22); color: var(--cream);
 }
-.acts li:last-child { border-bottom: 1px solid rgba(246, 243, 234, 0.22); }
-.acts li span { font-family: var(--mono); font-size: 12px; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.acts > li:last-child { border-bottom: 1px solid rgba(246, 243, 234, 0.22); }
+.acts .date { font-family: var(--mono); font-size: 12px; line-height: 1.4; }
+.acts .date > span { display: block; opacity: 0.75; }
+.acts ol li {
+  display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline;
+  padding: 10px 0; font-family: var(--gill); font-size: 21px; line-height: 1.25;
+}
+.acts ol li + li { border-top: 1px solid rgba(246, 243, 234, 0.1); }
+.acts ol li span { font-family: var(--mono); font-size: 12px; opacity: 0.75; font-variant-numeric: tabular-nums; }
 .hint { display: none; }
 .low .hint { margin-top: 16px; font-family: var(--mono); font-size: 12px; opacity: 0.8; }
 .low .hint span { display: inline; margin: 0; font-size: 12px; }
@@ -203,19 +210,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
   .music::before { opacity: 0; transition: opacity 1200ms var(--ease); }
   .music .low { color: var(--ink); transition: opacity 400ms var(--ease); }
   .music .acts { position: absolute; left: var(--pad); right: var(--pad); bottom: 28px; }
-  .music .acts li { opacity: 0; transition: opacity 500ms var(--ease), transform 800ms var(--ease); }
+  .music .acts > li { opacity: 0; transition: opacity 500ms var(--ease), transform 800ms var(--ease); }
   .hint { display: block; }
   .music:hover::before, .music:focus-within::before { opacity: 1; }
   .music:hover .low, .music:focus-within .low { opacity: 0; }
-  .music:hover .acts li, .music:focus-within .acts li { opacity: 1; transition-delay: calc(250ms + var(--i) * 90ms); }
+  .music:hover .acts > li, .music:focus-within .acts > li { opacity: 1; transition-delay: calc(250ms + var(--i) * 120ms); }
 }
 @media (hover: hover) and (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-  .music .acts li { transform: translateY(12px); }
-  .music:hover .acts li, .music:focus-within .acts li { transform: none; }
+  .music .acts > li { transform: translateY(12px); }
+  .music:hover .acts > li, .music:focus-within .acts > li { transform: none; }
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference), (max-width: 860px) and (prefers-reduced-motion: no-preference) {
-  .js .music .acts li { opacity: 0; transform: translateY(12px); transition: opacity 800ms var(--ease), transform 1000ms var(--ease); }
-  .js .music .acts.in li { opacity: 1; transform: none; transition-delay: calc(200ms + var(--i) * 140ms); }
+  .js .music .acts > li { opacity: 0; transform: translateY(12px); transition: opacity 800ms var(--ease), transform 1000ms var(--ease); }
+  .js .music .acts.in > li { opacity: 1; transform: none; transition-delay: calc(200ms + var(--i) * 180ms); }
 }
 
 /* Visit, at sunset */
@@ -256,7 +263,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
   .who { display: none; }
   .hero-hours .hr { font-size: 24px; margin-top: 12px; }
   .key-group ol { grid-template-columns: 1fr; }
-  .acts li { grid-template-columns: 96px 1fr; font-size: 18px; }
+  .acts > li { grid-template-columns: 52px 1fr; gap: 8px; }
+  .acts ol li { grid-template-columns: 88px 1fr; gap: 8px; font-size: 18px; }
 }
 
 /* Motion: slow, like the light moving over the river */

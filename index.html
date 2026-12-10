@@ -4,15 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Take your time · 갑천 강변 축제</title>
-<meta name="description" content="A riverside festival of rest and play on Gapcheon, Daejeon. Apr 19–25, 2027, 12:00–20:00. Rent a bike, rest on the Picnic Field, stay for music by the river. 쉼과 놀이가 있는 대전 갑천 강변 축제.">
+<meta name="description" content="A riverside festival of rest and play on Gapcheon, Daejeon. Apr 23–25, 2027, 12:00–20:00. Rent a bike, rest on the Picnic Field, stay for music by the river. 쉼과 놀이가 있는 대전 갑천 강변 축제.">
 <meta property="og:title" content="Take your time · 갑천 강변 축제">
-<meta property="og:description" content="Seven afternoons on Gapcheon at the end of April. Apr 19–25, 2027, 12:00–20:00.">
+<meta property="og:description" content="Three afternoons on Gapcheon at the end of April. Apr 23–25, 2027, 12:00–20:00.">
 <meta property="og:image" content="assets/ticket.webp">
 <meta name="theme-color" content="#F4F0E6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+document.documentElement.classList.add("js");
+// A reload starts again from the first screen. Without this the browser puts you back where you were,
+// or at the section left in the address (#visit), which is near the end of the page.
+// The browser decides by the setting the page had before the reload, so it stays "manual" the whole time.
+// Chrome has already settled on the #section by the time this runs, so a reload with one opens the page again without it.
+(function () {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  if (nav && nav.type === "reload" && location.hash) location.replace(location.pathname + location.search);
+})();
+</script>
 </head>
 <body>
 
@@ -42,7 +53,7 @@
         <li>Gapcheon<br><span lang="ko">대전 갑천</span></li>
         <li>A riverside<br>festival</li>
         <li>of Rest<br>&amp; Play</li>
-        <li>Apr 19–25<br>2027</li>
+        <li>Apr 23–25<br>2027</li>
         <li>12:00–20:00<br>Music from 17:00</li>
       </ul>
       <h1 id="hero-title">Take your time</h1>
@@ -59,9 +70,9 @@
   <section id="about" class="block at-06">
     <div class="head" data-rise><h2>About</h2><p lang="ko">소개</p></div>
     <div class="body" data-rise>
-      <p class="big">Seven afternoons on Gapcheon at the end of April. Rent a bike, rest on the grass, and stay for music by the river.</p>
-      <p>From noon the Bike Station and the Picnic Field are open. At five the musicians start, and the music runs until eight while the light goes down over the water.</p>
-      <p class="kr" lang="ko">4월의 마지막 주, 갑천에서 보내는 일곱 번의 오후예요. 12시에 바이크 스테이션과 피크닉 필드가 열리고, 17시부터 20시까지 강가에서 음악이 이어져요.</p>
+      <p class="big">Three afternoons on Gapcheon at the end of April, Friday to Sunday. Rent a bike, rest on the grass, and stay for music by the river.</p>
+      <p>From noon the Bike Station and the Picnic Field are open. At five the music starts, two acts each evening, and it runs until eight while the light goes down over the water.</p>
+      <p class="kr" lang="ko">4월 23일 금요일부터 25일 일요일까지, 갑천에서 보내는 세 번의 오후예요. 12시에 바이크 스테이션과 피크닉 필드가 열리고, 17시부터 20시까지 매일 두 팀의 음악이 강가에서 이어져요.</p>
     </div>
   </section>
 
@@ -112,16 +123,31 @@
       <li class="music" style="--sky:#2F3762; --hz:#F29A62" tabindex="0">
         <div class="up"><p class="hr">17–20</p><h3>Music</h3></div>
         <ol class="acts" aria-label="Lineup" data-rise>
-          <li style="--i: 0"><span>17:00–17:20</span>Bowoong Hwang</li>
-          <li style="--i: 1"><span>17:30–18:00</span>Minjun Kim Quintet</li>
-          <li style="--i: 2"><span>18:05–18:30</span>Myunsik Kim Duo</li>
-          <li style="--i: 3"><span>18:40–18:55</span>Kevin Shim</li>
-          <li style="--i: 4"><span>19:00–19:25</span>Hyunsu Yang &amp; The Fellowship Quartet</li>
-          <li style="--i: 5"><span>19:30–20:00</span>Daewon Lee</li>
+          <li style="--i: 0">
+            <p class="date">Apr 23<span>Fri <span lang="ko">금</span></span></p>
+            <ol>
+              <li><span>17:00–18:15</span>Bowoong Hwang</li>
+              <li><span>18:40–20:00</span>Minjun Kim Quintet</li>
+            </ol>
+          </li>
+          <li style="--i: 1">
+            <p class="date">Apr 24<span>Sat <span lang="ko">토</span></span></p>
+            <ol>
+              <li><span>17:00–18:15</span>Myunsik Kim Duo</li>
+              <li><span>18:40–20:00</span>Kevin Shim</li>
+            </ol>
+          </li>
+          <li style="--i: 2">
+            <p class="date">Apr 25<span>Sun <span lang="ko">일</span></span></p>
+            <ol>
+              <li><span>17:00–18:15</span>Hyunsu Yang &amp; The Fellowship Quartet</li>
+              <li><span>18:40–20:00</span>Daewon Lee</li>
+            </ol>
+          </li>
         </ol>
         <div class="low">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 V5.5 L20 3.5 V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-          <p>Small acoustic sets and busking by the river<span lang="ko">강가의 작은 어쿠스틱 공연과 버스킹</span></p>
+          <p>Two acts each evening by the river<span lang="ko">매일 저녁, 강가에서 두 팀의 공연</span></p>
           <p class="where">❸ · Music &amp; Busking · 17:00–20:00</p>
           <p class="hint">Hover for the lineup <span lang="ko">· 라인업 보기</span></p>
         </div>
@@ -135,7 +161,7 @@
       <ul class="info">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5 H20.5 M8 3 V7 M16 3 V7"/></svg>
-          <div><h3>Apr 19–25, 2027</h3><p class="kr" lang="ko">2027년 4월 19–25일 · 4월의 마지막 주</p></div>
+          <div><h3>Apr 23–25, 2027, Friday to Sunday</h3><p class="kr" lang="ko">2027년 4월 23–25일 · 금요일부터 일요일까지</p></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5 V12 L15 14"/></svg>
